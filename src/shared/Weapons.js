@@ -1,0 +1,83 @@
+export const WEAPONS = {
+  vanguard: {
+    id: 'vanguard',
+    damage: 24,
+    fireRateMs: 145,
+    magSize: 28,
+    reloadMs: 1150,
+    pellets: 1,
+    spreadRad: 0.035,
+    projectileSpeed: 42,
+    range: 26,
+    moveSpeedMult: 1.0,
+    critChance: 0.18,
+    critMult: 1.5,
+    piercing: false,
+    unlockCost: 0,
+    accentColor: '#00f0ff',
+  },
+  railjack: {
+    id: 'railjack',
+    damage: 78,
+    fireRateMs: 780,
+    magSize: 6,
+    reloadMs: 1550,
+    pellets: 1,
+    spreadRad: 0.004,
+    projectileSpeed: 74,
+    range: 36,
+    moveSpeedMult: 0.93,
+    critChance: 0.3,
+    critMult: 1.6,
+    piercing: true,
+    unlockCost: 350,
+    accentColor: '#ff2a85',
+  },
+  breacher: {
+    id: 'breacher',
+    damage: 17,
+    fireRateMs: 560,
+    magSize: 8,
+    reloadMs: 1350,
+    pellets: 6,
+    spreadRad: 0.24,
+    projectileSpeed: 34,
+    range: 13,
+    moveSpeedMult: 1.05,
+    critChance: 0.14,
+    critMult: 1.4,
+    piercing: false,
+    unlockCost: 250,
+    accentColor: '#ffaa00',
+  },
+  twinpulse: {
+    id: 'twinpulse',
+    damage: 14,
+    fireRateMs: 75,
+    magSize: 42,
+    reloadMs: 1050,
+    pellets: 1,
+    spreadRad: 0.08,
+    projectileSpeed: 39,
+    range: 20,
+    moveSpeedMult: 1.12,
+    critChance: 0.15,
+    critMult: 1.45,
+    piercing: false,
+    unlockCost: 500,
+    accentColor: '#b84dff',
+  },
+};
+
+export const WEAPON_LIST = [
+  WEAPONS.vanguard,
+  WEAPONS.railjack,
+  WEAPONS.breacher,
+  WEAPONS.twinpulse,
+];
+
+export function computeWeaponDPS(weapon) {
+  const avgCrit = 1 + weapon.critChance * (weapon.critMult - 1);
+  const shotsPerSec = 1000 / weapon.fireRateMs;
+  return Math.round(weapon.damage * weapon.pellets * avgCrit * shotsPerSec);
+}
